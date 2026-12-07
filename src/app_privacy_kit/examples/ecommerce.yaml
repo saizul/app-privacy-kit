@@ -1,0 +1,138 @@
+# app-privacy-kit example: an e-commerce app with accounts, cash on delivery and bKash.
+# Every name, URL and address here is made up. Replace them with your own.
+# Run `app-privacy-kit types` for the data type and purpose ids.
+
+app:
+  name: ShopNest
+  developer: ShopNest Commerce Ltd.
+  package: com.shopnest.app
+  website: https://shopnest.example.com
+  privacy_policy_url: https://shopnest.example.com/privacy
+  contact_email: privacy@shopnest.example.com
+  postal_address: House 10, Road 4, Banani, Dhaka 1213, Bangladesh
+  country: Bangladesh
+  effective_date: 2026-12-07
+  has_accounts: true
+  children: false
+  sells_data: false
+
+data:
+  - type: name
+    purposes: [app_functionality, account_management]
+    description: Used on your account and on delivery labels.
+    shared_with:
+      - name: our delivery partners (couriers)
+        purposes: [app_functionality]
+        service_provider: true
+    retention: Until you delete your account.
+    deletion: Removed from your profile; kept on past invoices as described below.
+
+  - type: phone
+    purposes: [app_functionality, account_management, fraud_prevention, developer_communications]
+    description: Used to sign in with a one-time code, to confirm cash-on-delivery orders and for delivery.
+    shared_with:
+      - name: our delivery partners (couriers)
+        purposes: [app_functionality]
+        service_provider: true
+      - name: our SMS gateway
+        purposes: [developer_communications]
+        service_provider: true
+    retention: Until you delete your account.
+
+  - type: email
+    optional: true
+    purposes: [account_management, developer_communications]
+    description: For receipts and order updates.
+    retention: Until you delete your account.
+
+  - type: address
+    purposes: [app_functionality]
+    description: Delivery addresses you save or enter at checkout.
+    shared_with:
+      - name: our delivery partners (couriers)
+        service_provider: true
+    retention: Until you delete it or your account.
+
+  - type: purchase_history
+    purposes: [app_functionality, analytics, personalization]
+    description: Orders, items, amounts and delivery status.
+    retention: 6 years after the order, as required for tax records.
+
+  - type: payment_info
+    optional: true
+    ephemeral: true
+    purposes: [app_functionality]
+    description: When you pay with bKash or a card, you enter payment details on the payment provider's page. We receive only the payment status and transaction ID, never your PIN, card number or wallet password.
+
+  - type: approximate_location
+    optional: true
+    purposes: [app_functionality]
+    description: Used only when you tap "Use my location" to fill in a delivery address.
+    retention: Not stored after the address is filled in.
+
+  - type: search_history
+    purposes: [personalization, analytics]
+    description: Searches inside the app, to improve results and suggestions.
+    retention: 12 months.
+
+  - type: app_interactions
+    purposes: [analytics]
+    description: Screens viewed and buttons tapped, without your name or phone.
+    shared_with:
+      - name: Google (Firebase Analytics)
+        service_provider: true
+    retention: 14 months.
+
+  - type: crash_logs
+    purposes: [analytics]
+    description: Technical details when the app crashes.
+    shared_with:
+      - name: Google (Firebase Crashlytics)
+        service_provider: true
+    retention: 90 days.
+
+  - type: device_ids
+    purposes: [analytics, fraud_prevention, developer_communications]
+    description: Firebase installation ID and push notification token.
+    shared_with:
+      - name: Google (Firebase)
+        service_provider: true
+    retention: Until you uninstall the app or delete your account.
+
+third_parties:
+  - name: Firebase Analytics and Crashlytics
+    purpose: usage statistics and crash reports
+    policy_url: https://firebase.google.com/support/privacy
+    data: [app_interactions, crash_logs, device_ids]
+  - name: Firebase Cloud Messaging
+    purpose: push notifications for order updates
+    policy_url: https://firebase.google.com/support/privacy
+    data: [device_ids]
+  - name: bKash
+    purpose: payments (you pay on bKash's own page)
+    policy_url: https://www.bkash.com/en/privacy-policy
+
+security:
+  encrypted_in_transit: true
+  encrypted_at_rest: true
+  independent_review: false
+  measures:
+    - Staff access to customer data is limited to the people who need it and is logged.
+    - Sign-in uses one-time codes, so we never store passwords.
+
+deletion:
+  in_app_steps:
+    - Open the Account tab
+    - Tap Settings
+    - Tap Delete account
+  web_url: https://shopnest.example.com/delete-account
+  email: privacy@shopnest.example.com
+  processing_days: 30
+  partial_deletion: You can delete saved addresses and your search history at any time from Account > Settings > Privacy, without deleting your account.
+  retained:
+    - data: purchase_history
+      reason: Tax and accounting law requires us to keep invoices.
+      period: 6 years after the order
+    - data: Records of fraud or abuse
+      reason: To prevent repeat fraud on cash-on-delivery orders.
+      period: 2 years
